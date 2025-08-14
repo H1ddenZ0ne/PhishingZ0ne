@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Activision Login - Professional</title>
+<style>
+  /* CSS Variables for easy theme management */
+  :root {
+    --dark-bg: #000;
+    --dark-container-bg: rgba(0, 0, 0, 0.85);
+    --dark-border: #fff;
+    --dark-text: #fff;
+    --dark-label: #bbb;
+    --dark-input-bg: #222;
+    --dark-input-text: #fff;
+    --dark-placeholder: #888;
+    --dark-button-bg: #000;
+    --dark-button-text: #fff;
+    --dark-button-hover-bg: #fff;
+    --dark-button-hover-text: #000;
+
+    --light-bg: #f0f0f0;
+    --light-container-bg: rgba(255, 255, 255, 0.9);
+    --light-border: #000;
+    --light-text: #000;
+    --light-label: #555;
+    --light-input-bg: #eee;
+    --light-input-text: #000;
+    --light-placeholder: #666;
+    --light-button-bg: #fff;
+    --light-button-text: #000;
+    --light-button-hover-bg: #000;
+    --light-button-hover-text: #fff;
+  }
+
+  /* Reset and base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--dark-bg);
+    color: var(--dark-text);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    user-select: none;
+  }
+
+  body.light {
+    background-color: var(--light-bg);
+    color: var(--light-text);
+  }
+
+  /* Container */
+  .login-container {
+    background-color: var(--dark-container-bg);
+    border: 2px solid var(--dark-border);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+
+  body.light .login-container {
+    background-color: var(--light-container-bg);
+    border-color: var(--light-border);
+    color: var(--light-text);
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    font-size: 1.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Form elements */
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark-label);
+    transition: color 0.3s ease;
+  }
+
+  body.light label {
+    color: var(--light-label);
+  }
+
+  /* Inputs with animated border */
+  input[type="text"],
+  input[type="password"] {
+    position: relative; /* for ::before */
+    padding: 12px 14px;
+    margin-bottom: 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--dark-input-bg);
+    color: var(--dark-input-text);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+    z-index: 0;
+  }
+
+  /* Animated border effect */
+  input[type="text"]::before,
+  input[type="password"]::before {
+    content: "";
+    position: absolute;
+    top: -3px; left: -3px; right: -3px; bottom: -3px;
+    border-radius: 9px;
+    background: linear-gradient(
+      270deg,
+      transparent,
+      rgba(255, 255, 255, 0.85),
+      transparent,
+      rgba(255, 255, 255, 0.85),
+      transparent
+    );
+    background-size: 400% 400%;
+    animation: moving-border 4s linear infinite;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.75;
+  }
+
+  /* Dark mode input placeholder */
+  input::placeholder {
+    color: var(--dark-placeholder);
+  }
+
+  body.light input[type="text"],
+  body.light input[type="password"] {
+    background-color: var(--light-input-bg);
+    color: var(--light-input-text);
+  }
+
+  /* Light mode input placeholder */
+  body.light input::placeholder {
+    color: var(--light-placeholder);
+  }
+
+  /* Light mode animated border color */
+  body.light input[type="text"]::before,
+  body.light input[type="password"]::before {
+    background: linear-gradient(
+      270deg,
+      transparent,
+      rgba(0, 0, 0, 0.85),
+      transparent,
+      rgba(0, 0, 0, 0.85),
+      transparent
+    );
+  }
+
+  /* Focus styles */
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #e50914;
+  }
+  input[type="text"]:focus::before,
+  input[type="password"]:focus::before {
+    opacity: 1;
+  }
+
+  /* Checkbox groups */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.3rem;
+    font-size: 0.9rem;
+    color: var(--dark-label);
+    user-select: none;
+  }
+  body.light .checkbox-group {
+    color: var(--light-label);
+  }
+  .checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  /* Submit button */
+  button[type="submit"] {
+    background-color: var(--dark-button-bg);
+    color: var(--dark-button-text);
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    user-select: none;
+  }
+
+  button[type="submit"]:hover,
+  button[type="submit"]:focus {
+    background-color: var(--dark-button-hover-bg);
+    color: var(--dark-button-hover-text);
+    outline: none;
+  }
+
+  body.light button[type="submit"] {
+    background-color: var(--light-button-bg);
+    color: var(--light-button-text);
+  }
+  body.light button[type="submit"]:hover,
+  body.light button[type="submit"]:focus {
+    background-color: var(--light-button-hover-bg);
+    color: var(--light-button-hover-text);
+  }
+
+  /* Theme toggle */
+  .theme-toggle {
+    margin-top: 1.7rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #aaa;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+  }
+  body.light .theme-toggle {
+    color: #444;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .login-container {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  /* Animated border keyframes */
+  @keyframes moving-border {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 400% 50%;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="login-container" role="main" aria-label="Login form">
+    <h1>Sign in to Activision</h1>
+    <form id="loginForm" method="POST" novalidate>
+      <label for="uid">UID</label>
+      <input type="text" id="uid" name="uid" placeholder="User ID" autocomplete="username" required aria-required="true" aria-describedby="uidHelp" />
+      <small id="uidHelp" style="display:none;color:#e50914;font-size:0.85rem;margin-top:-1rem;margin-bottom:1rem;">Please enter your UID</small>
+
+      <label for="username">Email or Username</label>
+      <input type="text" id="username" name="username" placeholder="Email or Username" autocomplete="username" required aria-required="true" aria-describedby="usernameHelp" />
+      <small id="usernameHelp" style="display:none;color:#e50914;font-size:0.85rem;margin-top:-1rem;margin-bottom:1rem;">Please enter your email or username</small>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required aria-required="true" aria-describedby="passwordHelp" />
+      <small id="passwordHelp" style="display:none;color:#e50914;font-size:0.85rem;margin-top:-1rem;margin-bottom:1rem;">Please enter your password</small>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="rememberMe" name="rememberMe" />
+        <label for="rememberMe">Remember Me</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="notRobot" name="notRobot" />
+        <label for="notRobot">I’m not a robot</label>
+      </div>
+
+      <button type="submit" aria-label="Sign In">Sign In</button>
+    </form>
+
+    <div class="theme-toggle" tabindex="0" role="button" aria-pressed="false" aria-label="Toggle Dark or Light Theme" onkeydown="if(event.key==='Enter'||event.key===' ') toggleTheme()" onclick="toggleTheme()">
+      Toggle Dark/Light Mode
+    </div>
+  </main>
+
+<script>
+  // Theme initialization based on user system preference
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  let isLight = prefersLight;
+  const body = document.body;
+  const themeToggle = document.querySelector('.theme-toggle');
+
+  function applyTheme() {
+    if(isLight) {
+      body.classList.add('light');
+      themeToggle.setAttribute('aria-pressed', 'true');
+    } else {
+      body.classList.remove('light');
+      themeToggle.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  function toggleTheme() {
+    isLight = !isLight;
+    applyTheme();
+  }
+
+  applyTheme();
+
+  // Form validation
+  const form = document.getElementById('loginForm');
+  const inputs = {
+    uid: document.getElementById('uid'),
+    username: document.getElementById('username'),
+    password: document.getElementById('password'),
+  };
+  const errors = {
+    uid: document.getElementById('uidHelp'),
+    username: document.getElementById('usernameHelp'),
+    password: document.getElementById('passwordHelp'),
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    let valid = true;
+
+    // Validate UID
+    if (!inputs.uid.value.trim()) {
+      errors.uid.style.display = 'block';
+      valid = false;
+      inputs.uid.focus();
+    } else {
+      errors.uid.style.display = 'none';
+    }
+
+    // Validate username/email
+    if (!inputs.username.value.trim()) {
+      errors.username.style.display = 'block';
+      valid = false;
+      if (valid) inputs.username.focus();
+    } else {
+      errors.username.style.display = 'none';
+    }
+
+    // Validate password
+    if (!inputs.password.value.trim()) {
+      errors.password.style.display = 'block';
+      valid = false;
+      if (valid) inputs.password.focus();
+    } else {
+      errors.password.style.display = 'none';
+    }
+
+    if (valid) {
+      // Submit form normally (will be handled by Flask)
+      form.submit();
+    }
+  });
+</script>
+</body>
+</html>
